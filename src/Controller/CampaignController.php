@@ -47,6 +47,7 @@ final class CampaignController extends AbstractController
     {
         return $this->render('campaign/show.html.twig', [
             'campaign' => $campaign,
+            'sessions' => $campaign->getSessions(),
         ]);
     }
 

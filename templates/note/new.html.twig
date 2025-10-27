@@ -1,11 +1,37 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}New Note{% endblock %}
+{% block title %}Nouvelle note{% endblock %}
 
 {% block body %}
-    <h1>Create new Note</h1>
+<div class="container mt-4">
+    <h1 class="mb-4">Créer une nouvelle note</h1>
 
-    {{ include('note/_form.html.twig') }}
+    <div class="card p-4 shadow-sm">
+        {{ form_start(form) }}
+            <div class="mb-3">
+                {{ form_label(form.title) }}
+                {{ form_widget(form.title, {'attr': {'class': 'form-control'}}) }}
+                {{ form_errors(form.title) }}
+            </div>
 
-    <a href="{{ path('app_note_index') }}">back to list</a>
+            <div class="mb-3">
+                {{ form_label(form.content) }}
+                {{ form_widget(form.content, {'attr': {'class': 'form-control', 'rows': '5'}}) }}
+                {{ form_errors(form.content) }}
+            </div>
+
+            {% if form.session is defined %}
+            <div class="mb-3">
+                {{ form_label(form.session) }}
+                {{ form_widget(form.session, {'attr': {'class': 'form-select'}}) }}
+                {{ form_errors(form.session) }}
+            </div>
+            {% endif %}
+
+            <button class="btn btn-primary">{{ button_label|default('Enregistrer') }}</button>
+        {{ form_end(form) }}
+    </div>
+
+    <a href="{{ path('app_note_index') }}" class="btn btn-link mt-3">← Retour à la liste</a>
+</div>
 {% endblock %}

@@ -16,12 +16,9 @@ class NoteType extends AbstractType
         $builder
             ->add('content')
             ->add('title')
-            ->add('createdAt', null, [
-                'widget' => 'single_text',
-            ])
             ->add('session', EntityType::class, [
                 'class' => Session::class,
-                'choice_label' => 'id',
+                'choice_label' => 'title',
             ])
         ;
     }

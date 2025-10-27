@@ -1,30 +1,71 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Session{% endblock %}
+{% block title %}Session : {{ session.title }}{% endblock %}
 
 {% block body %}
-    <h1>Session</h1>
+<div class="container mt-4">
+    <h1 class="mb-4">Session : {{ session.title }}</h1>
 
-    <table class="table">
+    <table class="table table-striped">
         <tbody>
             <tr>
-                <th>Id</th>
+                <th scope="row">ID</th>
                 <td>{{ session.id }}</td>
             </tr>
             <tr>
-                <th>Title</th>
+                <th scope="row">Titre</th>
                 <td>{{ session.title }}</td>
             </tr>
             <tr>
-                <th>CreatedAt</th>
-                <td>{{ session.createdAt ? session.createdAt|date('Y-m-d H:i:s') : '' }}</td>
+                <th scope="row">Campagne associée</th>
+                <td>
+                    {% if session.campaign %}
+                        <a href="{{ path('app_campaign_show', {'id': session.campaign.id}) }}">
+                            {{ session.campaign.title }}
+                        </a>
+                    {% else %}
+                        <em>Aucune</em>
+                    {% endif %}
+                </td>
+            </tr>
+            <tr>
+                <th scope="row">Créée le</th>
+                <td>{{ session.createdAt ? session.createdAt|date('d/m/Y à H:i') : '' }}</td>
             </tr>
         </tbody>
     </table>
 
-    <a href="{{ path('app_session_index') }}">back to list</a>
+    <div class="d-flex justify-content-between align-items-center mt-5 mb-3">
+        <h2>Notes associées</h2>
+        <a href="{{ path('app_note_new', {'session': session.id}) }}" class="btn btn-success">
+            + Ajouter une note
+        </a>
+    </div>
 
-    <a href="{{ path('app_session_edit', {'id': session.id}) }}">edit</a>
+    {% if session.notes|length > 0 %}
+        <div class="list-group shadow-sm rounded">
+            {% for note in session.notes %}
+                <a href="{{ path('app_note_show', {'id': note.id}) }}" 
+                   class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                    <div>
+                        <h5 class="mb-1">{{ note.title }}</h5>
+                        <small class="text-muted">
+                            Créée le {{ note.createdAt ? note.createdAt|date('d/m/Y à H:i') : '' }}
+                        </small>
+                    </div>
+                    <i class="bi bi-journal-text text-primary"></i>
+                </a>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert alert-secondary mt-3">
+            Aucune note n’est encore associée à cette session.
+        </div>
+    {% endif %}
 
-    {{ include('session/_delete_form.html.twig') }}
+    <div class="mt-4">
+        <a href="{{ path('app_session_index') }}" class="btn btn-outline-secondary">← Retour à la liste</a>
+        <a href="{{ path('app_session_edit', {'id': session.id}) }}" class="btn btn-outline-primary">Modifier</a>
+    </div>
+</div>
 {% endblock %}

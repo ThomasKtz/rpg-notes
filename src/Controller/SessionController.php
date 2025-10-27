@@ -47,6 +47,7 @@ final class SessionController extends AbstractController
     {
         return $this->render('session/show.html.twig', [
             'session' => $session,
+            'notes' => $session->getNotes(),
         ]);
     }
 
