@@ -1,35 +1,23 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Campaign index{% endblock %}
+{% block title %}Liste des campagnes{% endblock %}
 
 {% block body %}
-    <h1>Campaign index</h1>
+<h1>Campagnes</h1>
 
-    <table class="table">
-        <thead>
-            <tr>
-                <th>Id</th>
-                <th>Title</th>
-                <th>actions</th>
-            </tr>
-        </thead>
-        <tbody>
-        {% for campaign in campaigns %}
-            <tr>
-                <td>{{ campaign.id }}</td>
-                <td>{{ campaign.title }}</td>
-                <td>
-                    <a href="{{ path('app_campaign_show', {'id': campaign.id}) }}">show</a>
-                    <a href="{{ path('app_campaign_edit', {'id': campaign.id}) }}">edit</a>
-                </td>
-            </tr>
-        {% else %}
-            <tr>
-                <td colspan="3">no records found</td>
-            </tr>
-        {% endfor %}
-        </tbody>
-    </table>
+<a href="{{ path('app_campaign_new') }}" class="btn btn-primary mb-3">Créer une nouvelle campagne</a>
 
-    <a href="{{ path('app_campaign_new') }}">Create new</a>
+<ul class="list-group">
+    {% for campaign in campaigns %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+            {{ campaign.title }}
+            <span>
+                <a href="{{ path('app_campaign_show', {'id': campaign.id}) }}" class="btn btn-sm btn-info">Voir</a>
+                <a href="{{ path('app_campaign_edit', {'id': campaign.id}) }}" class="btn btn-sm btn-warning">Éditer</a>
+            </span>
+        </li>
+    {% else %}
+        <li class="list-group-item">Aucune campagne trouvée</li>
+    {% endfor %}
+</ul>
 {% endblock %}

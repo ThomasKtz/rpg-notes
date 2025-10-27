@@ -1,37 +1,23 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Session index{% endblock %}
+{% block title %}Liste des sessions{% endblock %}
 
 {% block body %}
-    <h1>Session index</h1>
+<h1>Sessions</h1>
 
-    <table class="table">
-        <thead>
-            <tr>
-                <th>Id</th>
-                <th>Title</th>
-                <th>CreatedAt</th>
-                <th>actions</th>
-            </tr>
-        </thead>
-        <tbody>
-        {% for session in sessions %}
-            <tr>
-                <td>{{ session.id }}</td>
-                <td>{{ session.title }}</td>
-                <td>{{ session.createdAt ? session.createdAt|date('Y-m-d H:i:s') : '' }}</td>
-                <td>
-                    <a href="{{ path('app_session_show', {'id': session.id}) }}">show</a>
-                    <a href="{{ path('app_session_edit', {'id': session.id}) }}">edit</a>
-                </td>
-            </tr>
-        {% else %}
-            <tr>
-                <td colspan="4">no records found</td>
-            </tr>
-        {% endfor %}
-        </tbody>
-    </table>
+<a href="{{ path('app_session_new') }}" class="btn btn-primary mb-3">Créer une nouvelle session</a>
 
-    <a href="{{ path('app_session_new') }}">Create new</a>
+<ul class="list-group">
+    {% for session in sessions %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+            {{ session.title }} ({{ session.campaign.title }})
+            <span>
+                <a href="{{ path('app_session_show', {'id': session.id}) }}" class="btn btn-sm btn-info">Voir</a>
+                <a href="{{ path('app_session_edit', {'id': session.id}) }}" class="btn btn-sm btn-warning">Éditer</a>
+            </span>
+        </li>
+    {% else %}
+        <li class="list-group-item">Aucune session trouvée</li>
+    {% endfor %}
+</ul>
 {% endblock %}

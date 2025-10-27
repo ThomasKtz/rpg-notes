@@ -1,4 +1,27 @@
 {{ form_start(form) }}
-    {{ form_widget(form) }}
-    <button class="btn">{{ button_label|default('Save') }}</button>
+<div class="mb-3">
+    {{ form_label(form.fullName, 'Nom complet') }}
+    {{ form_widget(form.fullName, {'attr': {'class': 'form-control'}}) }}
+    {{ form_errors(form.fullName) }}
+</div>
+
+<div class="mb-3">
+    {{ form_label(form.race, 'Race') }}
+    {{ form_widget(form.race, {'attr': {'class': 'form-control'}}) }}
+    {{ form_errors(form.race) }}
+</div>
+
+<div class="mb-3">
+    {{ form_label(form.class, 'Classe') }}
+    {{ form_widget(form.class, {'attr': {'class': 'form-control'}}) }}
+    {{ form_errors(form.class) }}
+</div>
+
+<div class="mb-3">
+    {{ form_label(form.campaign, 'Campagne') }}
+    {{ form_widget(form.campaign, {'attr': {'class': 'form-select'}}) }}
+    {{ form_errors(form.campaign) }}
+</div>
+
+<button class="btn btn-success">{{ button_label|default('Enregistrer') }}</button>
 {{ form_end(form) }}

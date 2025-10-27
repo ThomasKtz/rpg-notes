@@ -19,7 +19,7 @@ class CharacterType extends AbstractType
             ->add('class')
             ->add('campaign', EntityType::class, [
                 'class' => Campaign::class,
-                'choice_label' => 'id',
+                'choice_label' => 'title',
             ])
         ;
     }
